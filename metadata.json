@@ -1,0 +1,6 @@
+{
+  "name": "Zenith Career Institute",
+  "description": "Professional Coaching Classes & Tuitions Portal for CBSE Board exams, NEET, IIT-JEE and competitive government job preparation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
