@@ -251,27 +251,43 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const text = `*Brochure/Syllabus Request - Zenith Career Institute*\n` +
+                 `-----------------------------------------\n` +
+                 `👤 *Name:* ${name}\n` +
+                 `📞 *WhatsApp/Phone:* ${phone}\n` +
+                 `-----------------------------------------\n` +
+                 `Hello, I would like to download the course brochure and syllabus details.`;
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=918329931123&text=${encodeURIComponent(text)}`;
+
     // High fidelity confirmation screen inside modal
     if (brochureModalBody) {
       brochureModalBody.innerHTML = `
         <div class="download-success">
           <i class="fa-solid fa-circle-check"></i>
           <h3>Thank you, ${name}!</h3>
-          <p style="color: var(--text-muted); margin: 1rem 0 1.5rem 0;">Your brochure/syllabus packet is preparing. Click below to download your copies directly:</p>
+          <p style="color: var(--text-muted); margin: 1rem 0 1.5rem 0;">Your brochure/syllabus packet is preparing. Click below to download your copies directly, or click the WhatsApp button to chat directly with us:</p>
           <div style="display: flex; flex-direction: column; gap: 0.75rem;">
             <a href="https://placehold.co/file" class="btn btn-accent" download style="width: 100%;">
               <i class="fa-solid fa-file-pdf"></i> Download Syllabus & Brochure (PDF)
+            </a>
+            <a href="${whatsappUrl}" target="_blank" class="btn btn-accent" style="width: 100%; background-color: #25D366; border-color: #25D366; display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: white;">
+              <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i> Connect on WhatsApp
             </a>
             <button class="btn btn-outline-accent" onclick="document.getElementById('brochure-modal-overlay').classList.remove('active'); document.body.style.overflow='auto';" style="width: 100%;">
               Back to Website
             </button>
           </div>
           <p style="font-size: 0.75rem; color: var(--text-light); margin-top: 1rem;">
-            Note: A copy has also been sent to your WhatsApp number: ${phone}
+            Note: We are redirecting you to WhatsApp at +91 83299 31123 to share details directly.
           </p>
         </div>
       `;
     }
+
+    // Auto-redirect to WhatsApp
+    setTimeout(() => {
+      window.open(whatsappUrl, '_blank') || (window.location.href = whatsappUrl);
+    }, 1500);
   };
 
   if (brochureForm) {
@@ -297,13 +313,26 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Hide form contents, show rich success alert
+      const text = `*New Admission Enquiry - Zenith Career Institute*\n` +
+                   `-----------------------------------------\n` +
+                   `👤 *Name:* ${name}\n` +
+                   `📞 *WhatsApp/Phone:* ${phone}\n` +
+                   `📚 *Course:* ${course}\n` +
+                   `🏫 *Preferred Batch:* ${batch}\n` +
+                   `📝 *Message:* ${message || "None"}\n` +
+                   `-----------------------------------------\n` +
+                   `Hello, I would like to book a free demo and counseling session.`;
+      const whatsappUrl = `https://api.whatsapp.com/send?phone=918329931123&text=${encodeURIComponent(text)}`;
+
+      // Hide form contents, show rich success alert and redirect
       if (alertSuccess) {
         alertSuccess.innerHTML = `
-          <i class="fa-solid fa-circle-check" style="font-size: 1.25rem;"></i>
+          <i class="fa-solid fa-circle-check" style="font-size: 1.25rem; color: #25D366;"></i>
           <div>
             <strong>Enquiry Received Successfully!</strong><br>
-            Hi <strong>${name}</strong>, thank you for choosing Zenith Career Institute. An academic counselor will contact you at <strong>${phone}</strong> shortly to book your Free Demo Class for <strong>${course}</strong> (${batch} Batch).
+            Hi <strong>${name}</strong>, thank you for choosing Zenith Career Institute.<br>
+            We are redirecting you to our admissions support on WhatsApp (<strong>+91 83299 31123</strong>) to instantly book your Free Demo Class for <strong>${course}</strong> (${batch} Batch).<br>
+            <span style="font-size: 0.8rem; opacity: 0.8; display: block; margin-top: 0.5rem;">If redirection doesn't start, <a href="${whatsappUrl}" target="_blank" style="color: var(--accent); text-decoration: underline;">click here to connect on WhatsApp</a></span>
           </div>
         `;
         alertSuccess.style.display = 'flex';
@@ -314,10 +343,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // Smooth scroll to success message
         alertSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-        // Hide success message after 10 seconds
+        // Auto-redirect after 2 seconds so they read the info
         setTimeout(() => {
-          alertSuccess.style.display = 'none';
-        }, 10000);
+          window.open(whatsappUrl, '_blank') || (window.location.href = whatsappUrl);
+        }, 2000);
+      } else {
+        // Fallback immediate redirect
+        window.open(whatsappUrl, '_blank') || (window.location.href = whatsappUrl);
       }
     });
   }
